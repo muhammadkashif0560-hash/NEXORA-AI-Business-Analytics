@@ -1,0 +1,490 @@
+{
+ "info": {
+  "name": "NEXORA AI API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Health",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/health",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "health"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dashboard",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/dashboard",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "dashboard"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sales",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/sales",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "sales"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Finance",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/finance",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "finance"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Inventory",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/inventory",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "inventory"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Customers",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/customers",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "customers"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Marketing",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/marketing",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "marketing"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "AI Query - broad",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/ai/query",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "ai",
+      "query"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"query\": \"Our profit is not growing. What should we do?\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('200',()=>pm.response.to.have.status(200));",
+       "const j=pm.response.json();pm.test('has report',()=>pm.expect(j.report.recommendations.length).to.be.above(0));pm.test('agents ran',()=>pm.expect(j.agents.length).to.be.above(0));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "AI Query - too short (validation)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/ai/query",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "ai",
+      "query"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"query\": \"hi\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('422',()=>pm.response.to.have.status(422));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List pending approvals",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/approvals?status=pending",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "approvals"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Approve #1",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/approvals/1/approve",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "approvals",
+      "1",
+      "approve"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Approve #1 again (409)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/approvals/1/approve",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "approvals",
+      "1",
+      "approve"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('409 conflict',()=>pm.response.to.have.status(409));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Workflow list",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/workflows",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "workflows"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status is 200',()=>pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Workflow not found",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/api/workflows/99999",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "api",
+      "workflows",
+      "99999"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('404',()=>pm.response.to.have.status(404));"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:8000"
+  },
+  {
+   "key": "api_key",
+   "value": ""
+  }
+ ]
+}
